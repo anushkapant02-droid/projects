@@ -1,10 +1,10 @@
-from p3 import connector
+from p2 import connector
 def register_users():
     while True:
         choice=input("Do you want to register a new user? (yes/no): ")
         if choice.lower() != "yes":
             print("User registration cancelled.")
-            return                                 #return immediately exits the current function.
+            return                                 
         a=connector()
         if a is None:
             print("Failed to connect to the database.")
@@ -12,15 +12,11 @@ def register_users():
         name=input("Enter your name: ")
         email=input("enter your email :")
         password=input("enter your password :")
-        b=a.cursor()                               #cursor is sql command executer.
+        b=a.cursor()                               
         query = """insert into users (name, email, password) values (%s, %s, %s)"""
         values=(name,email,password)
         b.execute(query,values)
-        a.commit()                                 #commit() is used to save the data permannently in the database.
-        print("user registered successfully!!")
-        a.close()
-        b.close()
-
+        a.commit()                                 
 '''def register_users():
     a = connector()
     # Ask connector() for a connection
@@ -40,18 +36,18 @@ def login_users():
         a=connector()
         if a is None:
             print("Failed to connect to the database.")
-            return       #is used to stop the execution of the current function and return control to the caller.
+            return      
         email=input("enter your email :")
         password=input("enter your password :")
         b=a.cursor()
         query = """select * from users where email=%s and password=%s"""
         values=(email,password)
         b.execute(query,values)
-        user=b.fetchone()      #used to retrieve a specific row from the result set of a query.
+        user=b.fetchone()      
         user_id = None          
         if user:
             print("Login successful!")
-            print(f"Welcome, {user[1]}!")           #assuming the name is in the second column
+            print(f"Welcome, {user[1]}!")           
             user_id = user[0]  
         else:
             print("Invalid email or password.") 
@@ -88,7 +84,7 @@ def expense(user_id):
         b.close()
         a.close()
 if user_id is not None:
-    expense(user_id)             #Only allow the user to add expenses if they successfully logged in.
+    expense(user_id)             
 
 def view_expenses(user_id):
     while True:
@@ -104,7 +100,7 @@ def view_expenses(user_id):
         query="select expense_id,expense_name,category,amount,expense_date from expenses where user_id=%s"
         values=(user_id,)
         b.execute(query,values)
-        expenses=b.fetchall()          #fetchall() retrieves all the rows from the result set of a query.
+        expenses=b.fetchall()          
         if expenses:
             print("your expenses are :")
             for i in expenses:
@@ -145,7 +141,7 @@ def expense_update(user_id):
         values=(expense_name,category,amount,expense_date,expense_id,user_id)
         b.execute(query,values)
         a.commit()
-        if b.rowcount > 0:        #How many rows did my SQL command change?
+        if b.rowcount > 0:        
             print("expense updated successfully.")
         else:
             print("no expense found with the given id for this user.")
